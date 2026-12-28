@@ -40,6 +40,16 @@ Requires `rsvg-convert` (`librsvg2-bin`) and `ffmpeg`.
 <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/N2FlowJS/brand/main/logos/n2flowjs.svg" />
 ```
 
+## `nhub` Brand & Installer Integration
+
+`nhub` is the N2FlowJS ecosystem's **Central Updater/Launcher & SHA-256 Verifier**. When integrating brand assets into `nhub` and its installers:
+
+- **Shared `nui` Light/Dark tokens** — Pair UI surfaces with the shared `nui` Light/Dark theme tokens and use `logos/n2flowjs-transparent.svg` (or theme-aware raster exports) so the mark stays crisp across both modes; reserve `logos/n2flowjs.svg` for fixed `#000000` surfaces.
+- **Icon mapping** — Use `logos/n2flowjs.ico` (`256×256`) for Windows EXEs, shortcuts, and installer headers; use `logos/n2flowjs-256.png` / `logos/n2flowjs-512.png` for Linux desktop entries and app icons.
+- **AV-safe packaging** — Keep Windows and Linux installers lightweight and transparent so antivirus heuristics do not flag them; download or fetch runtime artifacts dynamically and verify them with SHA-256 rather than bundling large payloads inside the launcher binary.
+- **No embedded large blobs** — Do not embed archives, runtimes, or oversized binary resources directly into `nhub` executables or installer stubs.
+- **Preserve PE `VERSIONINFO`** — On Windows, always compile/retain complete PE `VERSIONINFO` metadata (product name, company, description, file/product version) alongside the embedded `logos/n2flowjs.ico` icon.
+
 ## License
 
 MIT License — © N2FlowJS
