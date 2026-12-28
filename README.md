@@ -6,6 +6,8 @@
 
 Central repository for official **N2FlowJS** logos and icons reused across organization repositories (`nflow`, `nbase`, docs, web apps, and desktop installers).
 
+Ecosystem repos: [`nbase`](https://github.com/N2FlowJS/nbase) · [`nflow`](https://github.com/N2FlowJS/nflow) · [`nhub`](https://github.com/N2FlowJS/nhub) · [`nui`](https://github.com/N2FlowJS/nui) · [`.github`](https://github.com/N2FlowJS/.github)
+
 ## Master Source
 
 - **`logos/n2flowjs.svg`** — Master vector logo on `#000000` background (single source of truth).
