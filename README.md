@@ -40,6 +40,10 @@ Requires `rsvg-convert` (`librsvg2-bin`) and `ffmpeg`.
 <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/N2FlowJS/brand/main/logos/n2flowjs.svg" />
 ```
 
+## Design Token Source
+
+The canonical UI color and typography tokens live in **`N2FlowJS/nui`** at [`include/nui_tokens.h`](https://github.com/N2FlowJS/nui/blob/main/include/nui_tokens.h) (`nui_palette_light()`, `nui_palette_dark()`, `NUI_FONT_SANS`, `NUI_FONT_MONO`, `NUI_STRIPE_NAVY_HEX`, and `NUI_STRIPE_RED_HEX`). Reference that header as the single source of truth—rather than duplicating palette values here—to keep native Win32/GTK3 Studios and web UI aligned with the brand palette across Light and Dark modes.
+
 ## `nhub` Brand & Installer Integration
 
 `nhub` is the N2FlowJS ecosystem's **Central Updater/Launcher & SHA-256 Verifier**. When integrating brand assets into `nhub` and its installers:
