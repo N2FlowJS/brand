@@ -30,6 +30,8 @@ sh scripts/generate.sh
 
 Requires `rsvg-convert` (`librsvg2-bin`) and `ffmpeg`.
 
+Verified against `scripts/generate.sh`: exports all six PNG/ICO files above from `logos/n2flowjs.svg` (leaving `logos/n2flowjs-transparent.svg` untouched) and runs under either `sh scripts/generate.sh` or `bash scripts/generate.sh`.
+
 ## Direct CDN / Raw URLs
 
 ```markdown
