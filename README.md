@@ -50,6 +50,17 @@ Requires `rsvg-convert` (`librsvg2-bin`) and `ffmpeg`.
 - **No embedded large blobs** — Do not embed archives, runtimes, or oversized binary resources directly into `nhub` executables or installer stubs.
 - **Preserve PE `VERSIONINFO`** — On Windows, always compile/retain complete PE `VERSIONINFO` metadata (product name, company, description, file/product version) alongside the embedded `logos/n2flowjs.ico` icon.
 
+## Release-Packaging Checklist
+
+- [ ] Confirm master vectors are unchanged and clean: `logos/n2flowjs.svg` and `logos/n2flowjs-transparent.svg`.
+- [ ] Regenerate raster exports if a master SVG changed by running `sh scripts/generate.sh`.
+- [ ] Verify all exported assets are present in the release bundle:
+  - `logos/n2flowjs-512.png` (`512×512`) and `logos/n2flowjs-256.png` (`256×256`) for desktop/app icons
+  - `logos/n2flowjs.png` (`460×460`) for org/profile avatars
+  - `logos/n2flowjs-128.png` (`128×128`) and `logos/n2flowjs-64.png` (`64×64`) for web cards, favicons, and badges
+  - `logos/n2flowjs.ico` (`256×256`) for Windows installers, EXEs, and shortcuts (with PE `VERSIONINFO` preserved)
+- [ ] Include `LICENSE` when redistributing brand assets outside organization repositories.
+
 ## License
 
 MIT License — © N2FlowJS
