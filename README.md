@@ -4,9 +4,18 @@
 
 # N2FlowJS Brand Assets
 
-Central repository for official **N2FlowJS** logos and icons reused across organization repositories (`nflow`, `nbase`, docs, web apps, and desktop installers).
+Central repository for official **N2FlowJS** logos and icons reused across organization repositories (`nflow`, `nbase`, `nhub`, `nui`, docs, web apps, and desktop installers).
 
 Ecosystem repos: [`nbase`](https://github.com/N2FlowJS/nbase) · [`nflow`](https://github.com/N2FlowJS/nflow) · [`nhub`](https://github.com/N2FlowJS/nhub) · [`nui`](https://github.com/N2FlowJS/nui) · [`.github`](https://github.com/N2FlowJS/.github)
+
+### Current Ecosystem Versions
+
+| Repository | Version | Source |
+|---|---|---|
+| [`nbase`](https://github.com/N2FlowJS/nbase) | `1.35.54` | `nbase/project.conf` |
+| [`nflow`](https://github.com/N2FlowJS/nflow) | `2.4.35` | `nflow/project.conf` |
+| [`nhub`](https://github.com/N2FlowJS/nhub) | `0.1.3` | `nhub/project.conf` |
+| [`nui`](https://github.com/N2FlowJS/nui) | `0.1.1` | `nui/project.conf` |
 
 ## Master Source
 
@@ -47,6 +56,18 @@ Verified against `scripts/generate.sh`: exports all six PNG/ICO files above from
 ## Design Token Source
 
 The canonical UI color and typography tokens live in **`N2FlowJS/nui`** at [`include/nui_tokens.h`](https://github.com/N2FlowJS/nui/blob/main/include/nui_tokens.h) (`nui_palette_light()`, `nui_palette_dark()`, `NUI_FONT_SANS`, `NUI_FONT_MONO`, `NUI_STRIPE_NAVY_HEX`, and `NUI_STRIPE_RED_HEX`). Reference that header as the single source of truth—rather than duplicating palette values here—to keep native Win32/GTK3 Studios and web UI aligned with the brand palette across Light and Dark modes.
+
+### Recent Shared `nui` Primitives
+
+| Primitive | GTK3 (`include/nui_gtk3.hpp`) | Win32 (`include/nui_win32.hpp`) | Web (`web/components.js`) | React (`web/react/`) | `nui` Status |
+|---|---|---|---|---|---|
+| `StatusDot` | `make_status_dot()` | `draw_status_dot()` | `NUI.createStatusDot()` | `NuiStatusDot` | `0.1.1` |
+| `Switch` | `make_switch()` | `draw_switch()` | `NUI.createSwitch()` | `NuiSwitch` | `0.1.1` |
+| `ChipGroup` | `make_chip_group()` | `draw_chip()` | `NUI.createChipGroup()` | `NuiChipGroup` | `0.1.1` |
+| `Accordion` | `make_accordion()` | `draw_accordion_header()` | `NUI.createAccordion()` | `NuiAccordion` | `0.1.1` |
+| `Skeleton` | `make_skeleton_line()`, `make_skeleton_card()` | `draw_skeleton_block()`, `draw_skeleton_lines()` | `NUI.createSkeleton()` | `NuiSkeleton` | Unreleased |
+| `Breadcrumbs` | `make_breadcrumbs()` | `draw_breadcrumbs()` | `NUI.createBreadcrumbs()` | `NuiBreadcrumbs` | Unreleased |
+| `Stepper` | `make_stepper()` | `draw_stepper()` | — | — | Unreleased |
 
 ## `nhub` Brand & Installer Integration
 
